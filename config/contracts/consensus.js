@@ -94,8 +94,8 @@ export const consensus = {
 
         // Only for Mainsail internals
         // {
-        //     functionName: "getAllValidators",
-        //     args: [],
+        //     functionName: "getValidators",
+        //     args: [0, 100],
         // },
         // {
         //     functionName: "getVotes",
