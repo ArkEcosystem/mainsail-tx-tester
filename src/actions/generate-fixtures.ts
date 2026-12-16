@@ -143,16 +143,16 @@ const generateIdentity = async (mnemonic: string, secondMnemonic?: string) => {
     console.log("\nIdentity data written to data/identity.json");
 };
 
-const getTransactionData = (builtTransaction: object) => {
+const getTransactionData = (builtTransaction: Contracts.Crypto.Transaction) => {
     return {
         data: Object.fromEntries(
-            Object.entries(builtTransaction["data"]).map(([key, value]) => [
+            Object.entries(builtTransaction.toData()).map(([key, value]) => [
                 key,
-                // Convert BigNumber objects to strings, keep other values as is
-                value && typeof value === "object" && "toString" in value ? value.toString() : value,
+                // Convert bigint values (nonce, value) to strings, keep other values as is
+                typeof value === "bigint" ? value.toString() : value,
             ]),
         ),
-        serialized: builtTransaction["serialized"].toString("hex"),
+        serialized: builtTransaction.serialized.toString("hex"),
     };
 };
 

@@ -24,8 +24,15 @@ export abstract class BaseHandler {
         await this.#gasEstimate(transaction);
         await this.#simulate(transaction);
 
+        const response = await this.client.postTransaction(transaction.serialized.toString("hex"));
+        if (!response.success) {
+            this.logger.line();
+            this.logger.logKV("Transaction rejected", `0x${transaction.hash}`);
+            this.logger.logKV("Reason", response.message);
+            return;
+        }
+
         this.logSend(transaction);
-        await this.client.postTransaction(transaction.serialized.toString("hex"));
 
         await this.#waitForOneBlock();
         await this.#logTransactionReceipt(transaction);
